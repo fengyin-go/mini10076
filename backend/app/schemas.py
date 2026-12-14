@@ -19,6 +19,7 @@ class ActionResult(BaseModel):
     ok: bool
     message: str
     entry: dict[str, Any] | None = None
+    replayed: bool = False
 
 
 class EntryPayload(BaseModel):
@@ -28,4 +29,5 @@ class EntryPayload(BaseModel):
 
 class ActionPayload(BaseModel):
     action: str
+    values: dict[str, Any] = Field(default_factory=dict)
     remark: str | None = None
